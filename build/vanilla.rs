@@ -251,7 +251,8 @@ fn extract_jar(jar: &[u8], version: &str, dir: &Path, synced: &[&str]) -> Result
 
     for i in 0..archive.len() {
         let mut file = archive.by_index(i)?;
-        let Some(rel) = file.name().strip_prefix("data/minecraft/") else {
+        let name = file.name()?;
+        let Some(rel) = name.strip_prefix("data/minecraft/") else {
             continue;
         };
         let Some(rel) = rel.strip_suffix(".json") else {
